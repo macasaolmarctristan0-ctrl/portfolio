@@ -1,0 +1,1416 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Marc Tristan Macasaol | Executive Assistant Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0A0E1A;
+      --card-dark: #0D1B2A;
+      --accent-blue: #00B4D8;
+      --accent-cyan: #00F5FF;
+      --accent-gold: #F4A261;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: #CBD5E1;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Gradient Text */
+    .gradient-text {
+      background: linear-gradient(45deg, var(--accent-cyan), var(--accent-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Glass Cards */
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      background: rgba(10, 14, 26, 0.85);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+      animation: glow 2s infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .hamburger div {
+      width: 24px;
+      height: 3px;
+      background: white;
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 10%;
+      background: linear-gradient(45deg, #00B4D8, #0A0E1A, #00F5FF);
+      background-size: 400% 400%;
+      animation: gradientMove 15s ease infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .hero-left {
+      flex: 1;
+      padding-right: 2rem;
+    }
+
+    .hero-left h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .typewriter {
+      position: relative;
+      font-size: 1.5rem;
+      margin: 1rem 0;
+      min-height: 1.5em;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      background: white;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .btn-primary {
+      background: linear-gradient(45deg, var(--accent-blue), var(--accent-cyan));
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: 0.3s;
+      box-shadow: 0 0 15px rgba(0, 245, 255, 0.2);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 25px rgba(0, 245, 255, 0.4);
+    }
+
+    .btn-outline {
+      border: 2px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      padding: 0.7rem 1.5rem;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-3px);
+      background: var(--accent-cyan);
+      color: var(--bg-dark);
+      box-shadow: 0 0 20px rgba(0, 245, 255, 0.5);
+    }
+
+    .contact-pills {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .contact-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+    }
+
+    .hero-right {
+      flex: 1;
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .profile-img {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      object-fit: cover;
+      position: relative;
+      animation: rotateBorder 10s linear infinite;
+      box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+    }
+
+    @keyframes rotateBorder {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+
+    .badge {
+      position: absolute;
+      background: var(--card-dark);
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      box-shadow: 0 0 10px rgba(0, 245, 255, 0.3);
+    }
+
+    .badge:nth-child(1) { top: 10px; left: 10px; }
+    .badge:nth-child(2) { bottom: 10px; left: 30px; }
+    .badge:nth-child(3) { top: 30px; right: 10px; }
+
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.2;
+    }
+
+    /* Sections */
+    section {
+      padding: 8rem 10%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+    }
+
+    .highlights {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .highlight {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--card-dark);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+    }
+
+    /* Achievements */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2rem;
+    }
+
+    .stat-card {
+      background: rgba(0, 180, 216, 0.05);
+      border: 1px solid rgba(0, 180, 216, 0.2);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 0 20px rgba(0, 245, 255, 0.4);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: rgba(0, 180, 216, 0.05);
+      border: 1px solid rgba(0, 180, 216, 0.2);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 0 20px rgba(0, 245, 255, 0.4);
+    }
+
+    .service-icon {
+      font-size: 2rem;
+      color: var(--accent-cyan);
+    }
+
+    /* Experience */
+    .timeline {
+      position: relative;
+      padding: 2rem 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent-blue), var(--accent-cyan));
+      animation: strokeAnim 3s forwards;
+    }
+
+    @keyframes strokeAnim {
+      from { height: 0; }
+      to { height: 100%; }
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 2rem 0;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .timeline-item:nth-child(even) .timeline-content {
+      margin-left: auto;
+      text-align: right;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      top: 2.5rem;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 20px;
+      background: var(--accent-cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent-cyan);
+    }
+
+    .timeline-content {
+      width: 48%;
+      background: var(--card-dark);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    .badges {
+      display: flex;
+      gap: 0.5rem;
+      margin: 0.5rem 0;
+    }
+
+    .badge-small {
+      background: var(--card-dark);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    .skill-category {
+      background: var(--card-dark);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .skill-tag {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+
+    .skill-tag:hover {
+      background: var(--accent-cyan);
+      color: var(--bg-dark);
+      box-shadow: 0 0 10px var(--accent-cyan);
+    }
+
+    /* Tools */
+    .tools-section {
+      background: var(--card-dark);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .tool-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .tool-card:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px rgba(0, 245, 255, 0.4);
+    }
+
+    .tool-img {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 0.5rem auto;
+    }
+
+    .tool-label {
+      font-size: 0.8rem;
+      margin-top: 0.3rem;
+    }
+
+    .tool-note {
+      margin-top: 1.5rem;
+      background: rgba(0, 180, 216, 0.1);
+      border: 1px solid rgba(0, 180, 216, 0.3);
+      padding: 0.8rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* Education */
+    .education-card {
+      background: var(--card-dark);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .education-icon {
+      font-size: 2rem;
+      color: var(--accent-cyan);
+    }
+
+    /* References */
+    .references-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .reference-card {
+      background: var(--card-dark);
+      border: 1px solid rgba(0, 245, 255, 0.2);
+      border-radius: 16px;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reference-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(to right, var(--accent-blue), var(--accent-cyan));
+    }
+
+    .reference-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--card-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      border: 2px solid var(--accent-cyan);
+      margin-bottom: 1rem;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+    }
+
+    .contact-card {
+      background: var(--card-dark);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .contact-icon {
+      font-size: 2rem;
+      color: var(--accent-cyan);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.05);
+      border-radius: 8px;
+      color: white;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 10px rgba(0, 245, 255, 0.4);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .success-message {
+      background: rgba(0, 180, 216, 0.2);
+      border: 1px solid rgba(0, 180, 216, 0.5);
+      padding: 1rem;
+      border-radius: 8px;
+      text-align: center;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-dark);
+      padding: 3rem 10%;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      position: relative;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom {
+      margin-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1rem;
+      text-align: center;
+      width: 100%;
+    }
+
+    .scroll-top {
+      position: fixed;
+      right: 2rem;
+      bottom: 2rem;
+      width: 40px;
+      height: 40px;
+      background: var(--accent-cyan);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bg-dark);
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(0, 245, 255, 0.5);
+      transition: 0.3s;
+    }
+
+    .scroll-top:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px rgba(0, 245, 255, 0.7);
+    }
+
+    /* Animations */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.6s ease-out;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-grid {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-left, .hero-right {
+        flex: none;
+        width: 100%;
+        margin: 2rem 0;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: var(--bg-dark);
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem 0;
+        transform: translateY(-100%);
+        transition: transform 0.3s ease-in-out;
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+      }
+
+      .hero-left h1 {
+        font-size: 2.5rem;
+      }
+
+      .typewriter {
+        font-size: 1.2rem;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline::before {
+        left: 30px;
+      }
+
+      .timeline-item {
+        flex-direction: column;
+      }
+
+      .timeline-item:nth-child(even) .timeline-content {
+        margin-left: 0;
+        text-align: left;
+      }
+
+      .timeline-content {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-brand gradient-text">MTM</div>
+    <div class="hamburger">
+      <div></div><div></div><div></div>
+    </div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#services">Services</a>
+      <a href="#skills">Skills</a>
+      <a href="#tools">Tools</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#education">Education</a>
+      <a href="#references">References</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <canvas class="particles" id="particles"></canvas>
+    <div class="hero-left">
+      <div>👋 Hello, I'm</div>
+      <h1 class="gradient-text">Marc Tristan Macasaol</h1>
+      <div class="typewriter">
+        <span id="typewriter-text"></span><span class="cursor"></span>
+      </div>
+      <p>4 years of proven excellence in executive support, remote operations, and customer service — helping businesses run smoother, faster, and smarter.</p>
+      <div class="hero-buttons">
+        <a href="#experience" class="btn-primary">View My Work ↓</a>
+        <a href="#contact" class="btn-outline">Contact Me →</a>
+      </div>
+      <div class="contact-pills">
+        <div class="contact-pill">📧 macasaol.marc.t@gmail.com</div>
+        <div class="contact-pill">📞 +639569839889</div>
+        <div class="contact-pill">📍 Cagayan de Oro, PH</div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="TP_PIC.png" alt="Marc Tristan Macasaol" class="profile-img" />
+      <div class="badge">4 Yrs Experience</div>
+      <div class="badge">Remote Ready</div>
+      <div class="badge">Top 10 CSAT</div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="section-title">
+      <h2 class="gradient-text">About Me</h2>
+    </div>
+    <div class="about-grid">
+      <img src="TP_PIC.png" alt="Marc Tristan Macasaol" class="about-img glass" />
+      <div>
+        <p>Executive/Administrative Assistant and Customer Service Specialist with 4 years of experience in executive support, administrative management, remote operations, and customer service excellence. Proven in calendar management, issue resolution, and process improvement — achieving a 20% reduction in scheduling conflicts and maintaining 90%+ customer satisfaction rates. Proficient in Microsoft Office Suite, Google Workspace, ClickUp, and Notion, with strong organizational, communication, and team training skills.</p>
+        <div class="highlights">
+          <div class="highlight">🎓 BA Political Science (3.7 GPA)</div>
+          <div class="highlight">🌏 Remote-First Professional</div>
+          <div class="highlight">📈 4 Years Experience</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="achievements">
+    <div class="section-title">
+      <h2 class="gradient-text">Results That Speak</h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card fade-up">
+        <div class="stat-number" data-number="20">0</div>
+        <div>📅 Reduction in Scheduling Conflicts</div>
+      </div>
+      <div class="stat-card fade-up">
+        <div class="stat-number" data-number="90">0</div>
+        <div>😊 Customer Satisfaction Rate (Sustained)</div>
+      </div>
+      <div class="stat-card fade-up">
+        <div class="stat-number" data-number="92">0</div>
+        <div>🎧 First-Call Resolution Rate</div>
+      </div>
+      <div class="stat-card fade-up">
+        <div class="stat-number" data-number="30">0</div>
+        <div>📄 Faster Report Turnaround</div>
+      </div>
+      <div class="stat-card fade-up">
+        <div class="stat-number" data-number="100">0</div>
+        <div>👥 New Hires Trained & Mentored</div>
+      </div>
+      <div class="stat-card fade-up">
+        <div class="stat-number" data-number="25">0</div>
+        <div>📈 Improvement in Team Accuracy & Call Efficiency</div>
+      </div>
+      <div class="stat-card fade-up">
+        <div class="stat-number" data-number="10">0</div>
+        <div>✅ Boost in Compliance Scores</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="section-title">
+      <h2 class="gradient-text">What I Bring to the Table</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-icon">📅</div>
+        <h3>Executive Assistance</h3>
+        <p>Calendar management, scheduling, executive communications, travel and logistics coordination.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🗂️</div>
+        <h3>Administrative Management</h3>
+        <p>Document management, reporting, data entry, process improvement.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🎧</div>
+        <h3>Customer Service Support</h3>
+        <p>Escalation handling, issue resolution, first-call resolution, satisfaction-focused communication.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🎓</div>
+        <h3>Team Training & Mentoring</h3>
+        <p>New hire onboarding, quality assurance coaching, workflow alignment.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🤝</div>
+        <h3>Vendor & Stakeholder Coordination</h3>
+        <p>Vendor research, liaison management, cost-savings support.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">💻</div>
+        <h3>Remote Operations</h3>
+        <p>Full remote admin support, virtual assistant services, knowledge database setup.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="section-title">
+      <h2 class="gradient-text">Professional Experience</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item fade-up">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3 class="gradient-text">Magic, Inc. — Executive Assistant to the CEO</h3>
+          <div class="badges">
+            <div class="badge-small">Remote</div>
+            <div class="badge-small">March 2025 – Present</div>
+          </div>
+          <ul>
+            <li>Coordinated executive schedules and critical communications, reducing scheduling conflicts by 20%.</li>
+            <li>Improved document management processes, cutting report turnaround time by 30%.</li>
+            <li>Conducted vendor research and liaised with vendors, supporting timely delivery and cost savings.</li>
+            <li>Managed complex logistics and administrative tasks with strong organizational skills.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3 class="gradient-text">My Virtual Mate — Part-Time Administrative Assistant (to CEO of GIFS)</h3>
+          <div class="badges">
+            <div class="badge-small">Remote</div>
+            <div class="badge-small">Dec 2025 – Jan 2026</div>
+          </div>
+          <ul>
+            <li>Delivered administrative support for CEO operations in the finance sector.</li>
+            <li>Developed and maintained client prospect lead lists, content playbooks, and presentation scripts.</li>
+            <li>Used ClickUp and Notion for task organization; set up foundational knowledge databases.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3 class="gradient-text">T-Mobile (via BPO) — Subject Matter Expert / Readiness Ambassador</h3>
+          <div class="badges">
+            <div class="badge-small">Cagayan de Oro</div>
+            <div class="badge-small">Nov 2023 – Feb 2025</div>
+          </div>
+          <ul>
+            <li>Resolved escalated customer issues, consistently maintaining a 90% satisfaction rate.</li>
+            <li>Trained and mentored 100+ new hires, increasing team accuracy and call efficiency by 25%.</li>
+            <li>Led process improvement initiatives that boosted compliance scores by 10%.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3 class="gradient-text">T-Mobile (via BPO) — Customer Service Representative</h3>
+          <div class="badges">
+            <div class="badge-small">Cagayan de Oro</div>
+            <div class="badge-small">Nov 2022 – Nov 2023</div>
+          </div>
+          <ul>
+            <li>Managed high-volume customer inquiries, achieving 92% first-call resolution rate.</li>
+            <li>Consistently met and exceeded KPIs; ranked in top 10 for customer satisfaction among peers.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3 class="gradient-text">Sun Life Philippines — Financial Advisor</h3>
+          <div class="badges">
+            <div class="badge-small">Cagayan de Oro</div>
+            <div class="badge-small">Jan 2022 – June 2022</div>
+          </div>
+          <ul>
+            <li>Built personalized client portfolios and advised on financial products.</li>
+            <li>Maintained rigorous confidentiality and managed financial documents.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="section-title">
+      <h2 class="gradient-text">Core Competencies</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-category fade-up">
+        <h3>Administrative & Operational</h3>
+        <div class="skill-tags">
+          <div class="skill-tag">Calendar Management</div>
+          <div class="skill-tag">Document Management</div>
+          <div class="skill-tag">Process Improvement</div>
+          <div class="skill-tag">Logistics Coordination</div>
+          <div class="skill-tag">Vendor Liaison</div>
+        </div>
+      </div>
+      <div class="skill-category fade-up">
+        <h3>Customer Service & Training</h3>
+        <div class="skill-tags">
+          <div class="skill-tag">Issue Resolution</div>
+          <div class="skill-tag">Customer Satisfaction</div>
+          <div class="skill-tag">Team Training</div>
+          <div class="skill-tag">Mentoring</div>
+          <div class="skill-tag">Quality Assurance</div>
+        </div>
+      </div>
+      <div class="skill-category fade-up">
+        <h3>Technical Proficiency</h3>
+        <div class="skill-tags">
+          <div class="skill-tag">Microsoft Office Suite</div>
+          <div class="skill-tag">Google Workspace</div>
+          <div class="skill-tag">ClickUp</div>
+          <div class="skill-tag">Notion</div>
+          <div class="skill-tag">CRM Systems</div>
+        </div>
+      </div>
+      <div class="skill-category fade-up">
+        <h3>Communication</h3>
+        <div class="skill-tags">
+          <div class="skill-tag">Executive Communication</div>
+          <div class="skill-tag">Stakeholder Management</div>
+          <div class="skill-tag">Presentation Skills</div>
+          <div class="skill-tag">Multilingual Support</div>
+          <div class="skill-tag">Documentation</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tools">
+    <div class="section-title">
+      <h2 class="gradient-text">Tools I Work With</h2>
+    </div>
+    <div class="tools-section fade-up">
+      <div class="tools-grid">
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/gmail/EA4335" alt="Gmail" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Gmail</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/googlesheets/34A853" alt="Google Sheets" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Google Sheets</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/googledocs/4285F4" alt="Google Docs" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Google Docs</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/googleslides/FBBC04" alt="Google Slides" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Google Slides</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/googledrive/4285F4" alt="Google Drive" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Google Drive</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/googlecalendar/4285F4" alt="Google Calendar" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Google Calendar</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/googlemeet/00897B" alt="Google Meet" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Google Meet</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/googlechat/00AC47" alt="Google Chat" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Google Chat</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/googleforms/673AB7" alt="Google Forms" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Google Forms</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/googlemaps/EA4335" alt="Google Maps" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Google Maps</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/googlegemini/4285F4" alt="Gemini" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Gemini</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/microsoftexcel/217346" alt="Microsoft Excel" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Microsoft Excel</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/microsoftword/2B579A" alt="Microsoft Word" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Microsoft Word</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/microsoftpowerpoint/D24726" alt="Microsoft PowerPoint" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Microsoft PowerPoint</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/microsoftoutlook/0078D4" alt="Microsoft Outlook" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Microsoft Outlook</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/microsoftteams/6264A7" alt="Microsoft Teams" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Microsoft Teams</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/microsoftcopilot/0078D4" alt="Copilot" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Copilot</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/slack/4A154B" alt="Slack" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Slack</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/zoom/2D8CFF" alt="Zoom" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Zoom</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/clickup/7B68EE" alt="ClickUp" class="tool-img" width="40" height="40" />
+          <div class="tool-label">ClickUp</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/notion/ffffff" alt="Notion" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Notion</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp" class="tool-img" width="40" height="40" />
+          <div class="tool-label">WhatsApp</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/viber/7360F2" alt="Viber" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Viber</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/discord/5865F2" alt="Discord" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Discord</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="Telegram" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Telegram</div>
+        </div>
+        <div class="tool-card">
+          <img src="https://cdn.simpleicons.org/adobeacrobatreader/FF0000" alt="Adobe Acrobat" class="tool-img" width="40" height="40" />
+          <div class="tool-label">Adobe Acrobat</div>
+        </div>
+      </div>
+      <div class="tool-note">
+        ⚡ Highly adaptable & a fast learner — open to mastering new tools, CRMs, and platforms as required by any role.
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="education">
+    <div class="section-title">
+      <h2 class="gradient-text">Education</h2>
+    </div>
+    <div class="education-card fade-up">
+      <div class="education-icon">🎓</div>
+      <h3>Liceo de Cagayan University – College</h3>
+      <p><strong>Bachelor of Arts in Political Science</strong></p>
+      <p>GPA: 1.70 (Philippine scale) / 3.7 U.S. equivalent</p>
+      <p>Maintained this GPA while working full-time.</p>
+    </div>
+  </section>
+
+  <section class="section" id="references">
+    <div class="section-title">
+      <h2 class="gradient-text">Professional References</h2>
+    </div>
+    <div class="references-grid">
+      <div class="reference-card fade-up">
+        <div class="reference-avatar">👤</div>
+        <h3>Mr. Brendan Joshua Uyguangco</h3>
+        <p>Former Assistant Call Center Manager, Teleperformance CDO</p>
+        <p><a href="tel:+639533100641">+639533100641</a></p>
+        <p><a href="mailto:uyguangco39@gmail.com">uyguangco39@gmail.com</a></p>
+      </div>
+      <div class="reference-card fade-up">
+        <div class="reference-avatar">👤</div>
+        <h3>Mr. Jan Andrei Tiongson</h3>
+        <p>Former Assistant Center Manager, Teleperformance CDO</p>
+        <p><a href="tel:+639177176916">+639177176916</a></p>
+        <p><a href="mailto:jdrei21@gmail.com">jdrei21@gmail.com</a></p>
+      </div>
+      <div class="reference-card fade-up">
+        <div class="reference-avatar">👤</div>
+        <h3>Ms. Lady Mae Seguero</h3>
+        <p>Former Supervisor, Teleperformance CDO</p>
+        <p><a href="tel:+639974356734">+639974356734</a></p>
+        <p><a href="mailto:Lady.seguero@bruntwork.com">Lady.seguero@bruntwork.com</a></p>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top:2rem; font-style:italic;">Additional references available upon request.</p>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="section-title">
+      <h2 class="gradient-text">Let's Work Together</h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-card fade-up">
+          <div class="contact-icon">📧</div>
+          <h3>Email</h3>
+          <p>macasaol.marc.t@gmail.com</p>
+        </div>
+        <div class="contact-card fade-up">
+          <div class="contact-icon">📞</div>
+          <h3>Phone</h3>
+          <p>+639569839889</p>
+        </div>
+        <div class="contact-card fade-up">
+          <div class="contact-icon">📍</div>
+          <h3>Location</h3>
+          <p>Cagayan de Oro City, Philippines</p>
+        </div>
+      </div>
+      <form class="fade-up" action="https://formspree.io/f/placeholder" method="POST">
+        <div class="form-group">
+          <input type="text" class="form-control" name="name" placeholder="Full Name" required>
+        </div>
+        <div class="form-group">
+          <input type="email" class="form-control" name="email" placeholder="Email Address" required>
+        </div>
+        <div class="form-group">
+          <input type="text" class="form-control" name="company" placeholder="Company / Organization">
+        </div>
+        <div class="form-group">
+          <select class="form-control" name="inquiry-type">
+            <option value="">Type of Inquiry</option>
+            <option value="Job Opportunity">Job Opportunity</option>
+            <option value="Freelance Project">Freelance Project</option>
+            <option value="General Inquiry">General Inquiry</option>
+            <option value="Reference Check">Reference Check</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <textarea class="form-control form-textarea" name="message" placeholder="Your Message" required minlength="20"></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%">Submit</button>
+        <div class="success-message" id="successMessage">✅ Thanks! I'll get back to you shortly.</div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand gradient-text">MTM</div>
+      <div class="footer-nav">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#services">Services</a>
+        <a href="#skills">Skills</a>
+        <a href="#tools">Tools</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#education">Education</a>
+        <a href="#references">References</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-contact">
+        <div>📧 macasaol.marc.t@gmail.com</div>
+        <div>📞 +639569839889</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Marc Tristan Macasaol. All Rights Reserved. Built for professional excellence.
+    </div>
+    <div class="scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</div>
+  </footer>
+
+  <script>
+    // Navigation
+    document.querySelector('.hamburger').addEventListener('click', () => {
+      document.querySelector('.nav-links').classList.toggle('active');
+    });
+
+    // Typewriter effect
+    const texts = ["Executive Assistant", "Admin Specialist", "Customer Service Expert", "Remote Operations Pro"];
+    let count = 0;
+    const typewriter = document.getElementById('typewriter-text');
+
+    function typeWriterEffect() {
+      let i = 0;
+      typewriter.textContent = '';
+      const interval = setInterval(() => {
+        typewriter.textContent += texts[count].charAt(i);
+        i++;
+        if(i === texts[count].length) {
+          clearInterval(interval);
+          setTimeout(() => {
+            count = (count + 1) % texts.length;
+            typeWriterEffect();
+          }, 1500);
+        }
+      }, 150);
+    }
+    typeWriterEffect();
+
+    // Particles
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function createParticles() {
+      particles = [];
+      const numParticles = Math.floor(window.innerWidth / 10);
+      for(let i = 0; i < numParticles; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 2,
+          speedX: (Math.random() - 0.5) * 0.5,
+          speedY: (Math.random() - 0.5) * 0.5
+        });
+      }
+    }
+    createParticles();
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'white';
+      for(let p of particles) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
+        p.x += p.speedX;
+        p.y += p.speedY;
+        if(p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+        if(p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+      }
+    }
+    function animateParticles() {
+      drawParticles();
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // Scroll animations
+    const faders = document.querySelectorAll('.fade-up');
+    const appearOnScroll = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    faders.forEach(fader => appearOnScroll.observe(fader));
+
+    // Counter animations
+    document.querySelectorAll('.stat-number').forEach(el => {
+      const target = parseInt(el.getAttribute('data-number'));
+      let current = 0;
+      const duration = 2000;
+      const startTime = performance.now();
+      
+      function animateCount(time) {
+        const progress = Math.min((time - startTime) / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        const value = Math.floor(easeOut * target);
+        el.textContent = value + (target === 100 ? '%' : '');
+        if(progress < 1) requestAnimationFrame(animateCount);
+      }
+      appearOnScroll.observe(el);
+      const originalEl = el;
+      appearOnScroll.observe(el);
+      appearOnScroll.callback = (entries) => {
+        entries.forEach(entry => {
+          if(entry.target === originalEl && entry.isIntersecting) {
+            requestAnimationFrame(animateCount);
+            appearOnScroll.unobserve(originalEl);
+          }
+        });
+      };
+    });
+
+    // Contact form
+    document.querySelector('form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = this.name.value;
+      const email = this.email.value;
+      const message = this.message.value;
+      
+      if(name && email.includes('@') && message.length > 20) {
+        this.submit();
+        this.reset();
+        document.getElementById('successMessage').style.display = 'block';
+      } else {
+        alert('Please fill in all required fields correctly.');
+      }
+    });
+
+    // Active nav highlight
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      const scrollPos = window.scrollY + 100;
+      sections.forEach(section => {
+        if(section.offsetTop <= scrollPos && section.offsetTop + section.offsetHeight > scrollPos) {
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            if(link.getAttribute('href') === `#${section.id}`) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+```
